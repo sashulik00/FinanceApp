@@ -29,9 +29,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.example.financeapp.coroutines.AsyncTransactionsScreen
+import com.example.financeapp.coroutines.AsyncTransactionsViewModel
 
 private const val TRANSACTIONS_ROUTE = "transactions"
 private const val SETTINGS_ROUTE = "settings"
+private const val ASYNC_TRANSACTIONS_ROUTE = "async-transactions"
 
 @Composable
 @Suppress("FunctionNaming")
@@ -39,18 +42,18 @@ internal fun FinanceNavigation() {
     val navController = rememberNavController()
     val transactionViewModel: TransactionViewModel = viewModel()
     var showBalance by rememberSaveable { mutableStateOf(true) }
-    NavHost(navController = navController, startDestination = TRANSACTIONS_ROUTE) {
-        composable(TRANSACTIONS_ROUTE) {
-            TransactionScreen(
-                viewModel = transactionViewModel,
-                showBalance = showBalance,
-                onOpenSettings = {
-                    navController.navigate(SETTINGS_ROUTE) {
-                        launchSingleTop = true
-                    }
+    NavHost(navController = navController, startDestination = ASYNC_TRANSACTIONS_ROUTE) {
+        composable(ASYNC_TRANSACTIONS_ROUTE) {
+            val asyncViewModel: AsyncTransactionsViewModel = viewModel()
+            AsyncTransactionsScreen(
+                viewModel = asyncViewModel,
+                onOpenLegacy = {
+                    asyncViewModel.cancelLoad()
+                    navController.navigate(TRANSACTIONS_ROUTE) { launchSingleTop = true }
                 },
             )
         }
+
         composable(SETTINGS_ROUTE) {
             SettingsScreen(
                 showBalance = showBalance,
