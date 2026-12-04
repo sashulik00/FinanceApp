@@ -2,6 +2,7 @@ package com.example.financeapp
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.financeapp.domain.TransactionType
 
 @Entity(tableName = "transactions")
 internal data class TransactionEntity(
@@ -9,14 +10,4 @@ internal data class TransactionEntity(
     val amount: Int,
     val type: TransactionType,
     val description: String,
-) {
-    fun toTransaction(): Transaction = Transaction(amount = amount, type = type, description = description)
-
-    companion object {
-        fun fromTransaction(transaction: Transaction): TransactionEntity = TransactionEntity(
-            amount = transaction.amount,
-            type = transaction.type,
-            description = transaction.description,
-        )
-    }
-}
+)

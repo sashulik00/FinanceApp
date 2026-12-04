@@ -20,4 +20,26 @@
     <string name="settings_title">Настройки</string>
     <string name="settings_show_balance">Показывать баланс</string>
     <string name="settings_back">Назад</string>
+    <!-- Экран истории (практика 13) -->
+    <string name="history_title">История операций</string>
+    <string name="history_balance">Баланс: %1$d ₽</string>
+    <string name="history_loading">Загрузка...</string>
+    <string name="history_load_failed">Не удалось загрузить операции</string>
+    <string name="history_retry">Повторить</string>
+    <string name="history_add_operation">Добавить операцию</string>
+    <string name="history_empty">Операций пока нет</string>
+    <string name="history_income_row">%1$s: +%2$d ₽</string>
+    <string name="history_expense_row">%1$s: -%2$d ₽</string>
+    <!-- Форма добавления операции (практика 13) -->
+    <string name="editor_title">Добавить операцию</string>
+    <string name="editor_back">Назад</string>
+    <string name="editor_amount">Сумма</string>
+    <string name="editor_description">Описание</string>
+    <string name="editor_type_income">Доход</string>
+    <string name="editor_type_expense">Расход</string>
+    <string name="editor_save">Сохранить</string>
+    <string name="editor_amount_error">Введите сумму больше нуля</string>
+    <string name="editor_description_error">Введите описание</string>
+    <string name="editor_saving">Сохранение...</string>
+    <string name="editor_save_failed">Не удалось сохранить. Попробуйте ещё раз</string>
 </resources>
